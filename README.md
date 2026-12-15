@@ -9,7 +9,7 @@ This repository contains the code for our AAAI 2027 paper introducing **ViTexSZ*
 ```bibtex
 @inproceedings{liu2027vitexsz,
   title     = {{ViTexSZ}: Heterogeneous Vision--Text Knowledge Distillation for {EEG} Seizure Detection},
-  author    = {Liu, Chenxi and Li, Mingzhao and Liu, Yicong and Miao, Hao and Zhang, Hongyuan and Chen, Ziyi and Meng, Gaofeng},
+  author    = {Chenxi Liu and Mingzhao Li and Yicong Liu and Hao Miao and Hongyuan Zhang and Ziyi Chen and Gaofeng Meng},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
