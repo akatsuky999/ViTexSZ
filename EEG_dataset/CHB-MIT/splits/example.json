@@ -1,0 +1,15 @@
+{
+  "train": [
+    "subject_001"
+  ],
+  "val": [
+    "subject_002"
+  ],
+  "test": [
+    "subject_003"
+  ],
+  "folder_names": {
+    "normal": "Normal",
+    "seizure": "Seizure"
+  }
+}

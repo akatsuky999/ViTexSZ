@@ -1,0 +1,80 @@
+dataset: CHB-MIT
+preprocessing:
+  target_dirs: [Normal, Seizure]
+  prompt: "请根据当前脑电图像提取有助于区分 Normal 与 Seizure 的判别特征。"
+  feature_extract:
+    mode: simple
+    src_root: ./SubData/CHB-MIT/Subimage
+    dst_root: ./Embeddings/Qwen3_VL/CHB-MIT
+    model_path: ./Models/Qwen3-VL-4B-Instruct
+    prompt_json: ./EEG_dataset/Prompt
+    default_prompt: "你是一名脑电领域医学专家。请先观察当前 CHB-MIT 头皮脑电图像中的波形形态、节律演变、左右侧差异、局灶异常与发作样放电及其空间分布，提取有助于区分 Normal 与 Seizure 的判别特征。请依据图像本身的真实证据判读，不要仅因幅值增大就判为 Seizure。"
+    strict_match: true
+    save_match_report: true
+  scale_mode: auto
+  scale: 200.0
+  scale_fill_fraction: 0.85
+
+training:
+  img_h: 3776
+  img_w: 2048
+  student_patch: 16
+  student_merge: 2
+  num_queries: 7552
+  d_model: 256
+  num_layers: 6
+  num_heads: 8
+  teacher_mode: patch
+  student_mode: patch
+  text_dim: 1024
+  film_hidden: 512
+  text_emb_root: ./SubData/PromptEmbeddings_Qwen3
+  student_attn_return: none
+  pair_mode: seeg_only
+  rand_pair_refresh: fixed_per_sample
+  seed: 42
+  use_amp: true
+  bf16: true
+  warmup_steps: 200
+  weight_decay: 0.0
+  val_objective: acc
+  strict_objective: acc
+  partial_objective: acc
+  full_objective: acc
+  t_min: 0.0
+  t_max: 1.0
+
+train_teacher:
+  batch_seeg: 4
+  eval_bs: 4
+  epochs: 20
+  lr: 0.00003
+  num_workers: 8
+  enable_partial_cheat: false
+  enable_full_cheat: false
+
+train_student:
+  student_variant: image
+  batch_seeg: 4
+  eval_bs: 4
+  epochs: 20
+  lr: 0.0005
+  num_workers: 8
+  enable_partial_cheat: true
+  enable_full_cheat: false
+
+distill_student:
+  student_variant: image
+  batch_seeg: 4
+  eval_bs: 4
+  epochs: 25
+  lr: 0.0005
+  num_workers: 4
+  lambda_task: 1.0
+  lambda_fd: 1.0
+  lambda_cd: 0.0
+  cd_mode: cls
+  cd_loss: kl
+  cd_temperature: 1.0
+  enable_partial_cheat: true
+  enable_full_cheat: true

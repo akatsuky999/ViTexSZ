@@ -1,0 +1,17 @@
+{
+  "train": [
+    "subject_001"
+  ],
+  "val": [
+    "subject_002"
+  ],
+  "test": [
+    "subject_003"
+  ],
+  "folder_names": {
+    "normal": "Normal_ScalpEEG",
+    "seizure": "Seizure_ScalpEEG",
+    "ieeg_normal": "Normal_IEEG",
+    "ieeg_seizure": "Seizure_IEEG"
+  }
+}
