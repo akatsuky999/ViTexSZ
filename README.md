@@ -37,3 +37,9 @@ python -m pip install -e .
 ## Datasets
 
 [CHB-MIT Scalp EEG Database](https://physionet.org/content/chbmit/1.0.0/)
+
+## 🚀 CHB-MIT Tutorial
+
+Given the complexity of the ViTexSZ architecture and training pipeline, we provide a tutorial based on the publicly available CHB-MIT dataset to help readers understand and train the model. As CHB-MIT does not include intracranial EEG (iEEG) recordings, the tutorial uses a scalp-EEG-only version of ViTexSZ, with minor adjustments to reduce image processing overhead and facilitate learning and reproducibility.
+
+👉 For details, see the [ViTexSZ CHB-MIT Tutorial](https://huggingface.co/akatsuky999/ViTexSZ_CHBMIT).
